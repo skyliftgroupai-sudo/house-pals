@@ -145,10 +145,9 @@ export default function Home() {
 
       <section className="on-dark bg-ink text-white">
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <figure className="relative min-h-[22rem] lg:min-h-full">
-            <div className="absolute inset-0"><Photo name="walkway" sizes="(min-width:1024px) 42vw, 100vw" className="h-full w-full object-[50%_40%]" /></div>
-            <figcaption className="absolute bottom-0 left-0 bg-ink px-4 py-2 text-[0.93rem]">A building entry we clean. House Pals photo.</figcaption>
-          </figure>
+          <div className="relative min-h-[22rem] lg:min-h-full">
+            <div className="absolute inset-0"><Photo name="lobbyFloor" sizes="(min-width:1024px) 80vw, 100vw" className="h-full w-full object-[76%_50%]" /></div>
+          </div>
           <div className="px-5 py-14 sm:px-10 lg:py-24 lg:pl-16 lg:pr-[max(2.5rem,calc((100vw-81rem)/2))]">
             <h2>Commercial &amp; Property Management Cleaning Services</h2>
             <p className="mt-5 max-w-xl text-[1.1rem] text-white/80">Owners, managers and boards hire us to keep shared spaces clean and to deal with the bulbs, spots and scuffs nobody else gets to.</p>

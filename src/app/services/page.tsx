@@ -56,8 +56,7 @@ export default function ServicesPage() {
           <div className="order-2 lg:order-1"><List items={commercial} dark /></div>
           <div className="order-1 lg:order-2">
             <h2>Commercial and Property Cleaning</h2>
-            <Photo name="walkway" sizes="(min-width:1024px) 520px, 92vw" className="mt-7 aspect-[5/4] w-full rounded-card" />
-            <p className="mt-3 text-[0.95rem] text-white/75">A building entry we clean. House Pals photo.</p>
+            <Photo name="officeCrew" sizes="(min-width:1024px) 520px, 92vw" className="mt-7 aspect-[5/4] w-full rounded-card" />
             <Link href="/request-a-quote/?type=commercial#quote" data-cta="services-commercial" className="btn-light mt-7">Request a commercial quote</Link>
           </div>
         </div>

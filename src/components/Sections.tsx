@@ -59,20 +59,19 @@ export function FridgeCompare({ fill = false }: { fill?: boolean }) {
 }
 
 const shots = [
-  { name: "bathtub", label: "Tub and tile, after scrubbing", cls: "" },
-  { name: "vacant", label: "Vacant apartment, after cleaning", cls: "" },
-  { name: "walkway", label: "Building entry on a regular schedule", cls: "sm:col-span-2" },
+  { name: "bathtub", label: "Tub and tile, after scrubbing" },
+  { name: "vacant", label: "Vacant apartment, after cleaning" },
 ] as const;
 
-/** House Pals' own job photos: the comparison on the left, three captioned photos beside it. */
+/** House Pals' own job photos: the comparison on the left, two captioned photos beside it. */
 export function ResultsGrid() {
   return (
     <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
       <FridgeCompare fill />
-      <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">
         {shots.map((p) => (
-          <figure key={p.name} className={`relative overflow-hidden rounded-card ${p.cls}`}>
-            <Photo name={p.name} sizes={p.cls ? "(min-width:1024px) 640px, 92vw" : "(min-width:1024px) 310px, (min-width:640px) 45vw, 92vw"} className="aspect-[4/3] h-full w-full" />
+          <figure key={p.name} className="relative overflow-hidden rounded-card lg:min-h-0">
+            <Photo name={p.name} sizes="(min-width:1024px) 640px, (min-width:640px) 45vw, 92vw" className="aspect-[4/3] h-full w-full lg:aspect-[16/9]" />
             <figcaption className="absolute bottom-3 left-3 rounded-full bg-white px-4 py-1.5 text-[0.93rem] font-semibold">{p.label}</figcaption>
           </figure>
         ))}
