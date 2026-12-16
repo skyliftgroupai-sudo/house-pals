@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHead } from "@/components/PageHead";
 import { Photo } from "@/components/Photo";
 import { CtaBand, FridgeCompare } from "@/components/Sections";
+import type { PhotoKey } from "@/content/photos";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
 import { pageSchema } from "@/lib/schema";
@@ -11,29 +12,41 @@ const p = corePages.gallery;
 export const metadata = pageMeta(p);
 const trail: [string, string][] = [["Home", "/"], ["Photos", p.path]];
 
+const cards: { name: PhotoKey; h2: string; text: string; href: string; link: string }[] = [
+  { name: "walkway", h2: "A Building Entry", text: "Polished stone, wood paneling and a lot of plants. An entry like this shows dust and footprints fast, so it needs a steady schedule.", href: "/services/hoa-cleaning/", link: "About common area cleaning" },
+  { name: "vacant", h2: "A Vacant Apartment", text: "An empty unit after cleaning, ready for the next person to see it.", href: "/services/vacancy-turnover-cleaning/", link: "About turnover cleaning" },
+  { name: "bathtub", h2: "A Tub and Tile Surround", text: "The tub, the tile and the grout lines after scrubbing.", href: "/services/move-in-move-out-cleaning/", link: "About move-out cleaning" },
+];
+
 export default function GalleryPage() {
   return (
     <>
       <PageHead trail={trail} h1={p.h1} lead="Everything on this page was photographed by House Pals on the job. There are no stock images here." />
-      <section className="band-sm">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-          <FridgeCompare />
-          <div><h2>A Refrigerator, Before and After</h2><p className="mt-5 text-[1.12rem] text-ink-soft">Spills under the drawers and crumbs on the rails, then clear shelves and clean bins. Drag the handle to compare.</p><p className="mt-5"><Link href="/services/deep-cleaning/" className="link">About deep cleaning</Link></p></div>
+      <section className="tone-white band">
+        <div className="wrap">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2>A Refrigerator, Before and After</h2>
+            <p className="lead mt-4">Spills under the drawers and crumbs on the rails, then clear shelves and clean bins. Drag the handle to compare.</p>
+          </div>
+          <div className="mx-auto mt-9 max-w-[40rem]"><FridgeCompare /></div>
+          <p className="mt-6 text-center"><Link href="/services/deep-cleaning/" className="btn-line">About deep cleaning</Link></p>
         </div>
       </section>
-      <section className="on-dark bg-ink text-white">
-        <div className="grid lg:grid-cols-[1.4fr_1fr]">
-          <Photo name="walkway" sizes="(min-width:1024px) 58vw, 100vw" className="h-[22rem] w-full lg:h-[40rem]" />
-          <div className="self-center px-5 py-12 sm:px-10 lg:px-16"><h2>A Building Entry</h2><p className="mt-5 text-[1.12rem] text-white/80">Polished stone, wood paneling and a lot of plants. An entry like this shows dust and footprints fast, so it needs a steady schedule.</p><p className="mt-5"><Link href="/services/hoa-cleaning/" className="link">About common area cleaning</Link></p></div>
+      <section className="tone-sage band">
+        <div className="wrap grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {cards.map((c, i) => (
+            <article key={c.name} className={`flex flex-col overflow-hidden rounded-card bg-white ${i === 0 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+              <Photo name={c.name} sizes="(min-width:1024px) 420px, (min-width:768px) 48vw, 92vw" className="aspect-[4/3] w-full" />
+              <div className="flex flex-1 flex-col p-7">
+                <h2 className="!text-[1.6rem]">{c.h2}</h2>
+                <p className="mt-3 flex-1 text-ink-soft">{c.text}</p>
+                <p className="mt-5"><Link href={c.href} className="link">{c.link}</Link></p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
-      <section className="band">
-        <div className="wrap grid gap-12 md:grid-cols-2 lg:gap-16">
-          <div><Photo name="vacant" sizes="(min-width:768px) 48vw, 92vw" className="aspect-[4/3] w-full rounded-card" /><h2 className="mt-6 !text-[1.75rem]">A Vacant Apartment</h2><p className="mt-3 text-ink-soft">An empty unit after cleaning. <Link href="/services/vacancy-turnover-cleaning/" className="link">About turnover cleaning</Link></p></div>
-          <div className="md:mt-24"><Photo name="bathtub" sizes="(min-width:768px) 48vw, 92vw" className="aspect-[4/3] w-full rounded-card" /><h2 className="mt-6 !text-[1.75rem]">A Tub and Tile Surround</h2><p className="mt-3 text-ink-soft">After scrubbing. <Link href="/services/move-in-move-out-cleaning/" className="link">About move-out cleaning</Link></p></div>
-        </div>
-      </section>
-      <CtaBand h2="Got Something That Needs This?" text="Send us the details. The quote is free." kind="both" />
+      <CtaBand over="bg-sage" h2="Got Something That Needs This?" text="Send us the details. The quote is free." kind="both" />
       <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, trail, image: "fridgeAfter" })} />
     </>
   );

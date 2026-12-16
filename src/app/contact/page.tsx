@@ -15,9 +15,9 @@ export default function ContactPage() {
   return (
     <>
       <PageHead trail={trail} h1={p.h1} lead="Calling is the quickest way to reach us. Outside office hours, send an email or a quote request and we’ll reply when we’re back." />
-      <section className="band-sm">
+      <section className="tone-white band-sm">
         <div className="wrap grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-          <div className="on-dark bg-ink p-7 text-white sm:p-12">
+          <div className="on-dark rounded-[28px] bg-ink p-7 text-white sm:p-12">
             <h2>Call or Email</h2>
             <p className="mt-7"><a href={site.phoneHref} className="font-display text-[clamp(2.1rem,1.5rem+2.8vw,3.75rem)] font-bold leading-none tracking-tight decoration-pink decoration-4 underline-offset-8 hover:underline">{site.phone}</a></p>
             <p className="mt-5"><a href={`mailto:${site.email}`} className="link text-[1.15rem]">{site.email}</a></p>
@@ -26,7 +26,7 @@ export default function ContactPage() {
               <div><dt className="font-semibold">Based in</dt><dd className="text-white/80">{site.city}, {site.region} {site.zip}</dd></div>
             </dl>
           </div>
-          <div>
+          <div className="card sm:!p-10">
             <h2 className="!text-[2rem]">Ask for a Quote</h2>
             <p className="mt-4 text-ink-soft">The form asks the questions we’d ask on the phone, so we can come back with a useful answer.</p>
             <div className="mt-6 flex flex-col items-start gap-3">
@@ -38,7 +38,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-      <section className="band-sm border-t border-rule">
+      <section className="tone-sage band-sm">
         <div className="wrap grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           <h2>Already a Customer?</h2>
           <p className="text-[1.12rem]">To change a visit, add a task or tell us something wasn’t right, please call. It’s the fastest way to get it to the right person. You’ll find answers to common questions on the <Link href="/faq/" className="link">FAQ page</Link>.</p>

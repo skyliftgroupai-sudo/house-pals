@@ -39,23 +39,23 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <article>
-        <header className="wrap pt-6">
+        <header className="tone-blush"><div className="wrap pb-10 pt-6 lg:pb-14">
           <Crumbs trail={trail} />
           <div className="max-w-4xl pt-7 lg:pt-10"><h1>{a.h1}</h1><p className="mt-5 text-ink-soft">By House Pals. Published <time dateTime={a.published}>{day(a.published)}</time>{a.modified !== a.published && <>, updated <time dateTime={a.modified}>{day(a.modified)}</time></>}</p></div>
-        </header>
-        <div className="wrap grid gap-x-16 gap-y-10 pb-16 pt-9 lg:grid-cols-[1.75fr_1fr] lg:pb-24">
+        </div></header>
+        <div className="tone-white"><div className="wrap grid gap-x-16 gap-y-10 pb-16 pt-9 lg:grid-cols-[1.75fr_1fr] lg:pb-24">
           <div className="rich max-w-[44rem] space-y-5 text-[1.12rem]">
-            <p className="border-l-[5px] border-pink bg-blush px-6 py-5 font-medium">{a.answer}</p>
+            <p className="rounded-card bg-blush px-6 py-5 font-medium">{a.answer}</p>
             {a.body.map((n, i) => <Node key={i} n={n} />)}
             {a.faqs && <><h2 className="!mt-12 !text-[clamp(1.6rem,1.3rem+1vw,2.1rem)]">Common Questions</h2><FaqList items={a.faqs} /></>}
           </div>
           <aside className="self-start lg:sticky lg:top-32">
             <Photo name={a.photo} sizes="(min-width:1024px) 420px, 92vw" className="hidden aspect-[4/3] w-full rounded-card lg:block" />
-            <div className="border-t-[5px] border-ink bg-mist p-7 lg:rounded-b-card"><p className="font-display text-xl font-bold">{a.next.text}</p><p className="mt-3"><Link href={a.next.href} className="link">{a.next.label}</Link></p></div>
+            <div className="mt-5 rounded-card bg-sage p-7"><p className="font-display text-xl font-bold">{a.next.text}</p><p className="mt-3"><Link href={a.next.href} className="link">{a.next.label}</Link></p></div>
             <p className="mt-9 font-semibold">Keep reading</p>
             <ul className="mt-2 space-y-2">{a.related.map((r) => <li key={r}><Link href={`/blog/${r}/`} className="link">{getPost(r)!.h1}</Link></li>)}</ul>
           </aside>
-        </div>
+        </div></div>
       </article>
       <CtaBand h2="Rather Have Us Do It?" text="Tell us about the place and we’ll give you a free quote." kind="both" />
       <JsonLd data={postSchema(a, trail)} />

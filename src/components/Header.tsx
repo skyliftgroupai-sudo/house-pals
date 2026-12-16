@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { NavGroup } from "@/lib/nav";
 import { Chevron, Phone } from "./icons";
+
+/** After a mouse click, drop focus so the outline does not stay on the menu item. Keyboard users keep theirs. */
+const dropFocus = (e: MouseEvent<HTMLElement>) => { if (e.detail > 0) e.currentTarget.blur(); };
 
 type Props = { nav: NavGroup[]; phone: string; phoneHref: string; brand: ReactNode };
 
@@ -62,21 +65,21 @@ export function Header({ nav, phone, phoneHref, brand }: Props) {
                 onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
                 onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen((o) => (o === g.label ? null : o)); }}>
                 {g.href ? (
-                  <Link href={g.href} aria-current={current(g) ? "page" : undefined} className="block whitespace-nowrap px-[0.3rem] py-3 text-[0.92rem] min-[1400px]:px-[0.45rem] min-[1400px]:text-[0.95rem] font-semibold 2xl:px-3 2xl:text-[1rem] hover:text-action aria-[current=page]:text-action">{g.label}</Link>
+                  <Link href={g.href} aria-current={current(g) ? "page" : undefined} className="block whitespace-nowrap px-[0.3rem] py-3 text-[0.92rem] min-[1400px]:px-[0.45rem] min-[1400px]:text-[0.95rem] font-semibold 2xl:px-3 2xl:text-[1rem] hover:text-action underline-offset-8 decoration-2 aria-[current=page]:text-action aria-[current=page]:underline" onClick={dropFocus}>{g.label}</Link>
                 ) : (
                   <>
                     <button type="button" data-menu={g.label} aria-expanded={open === g.label} aria-controls={`menu-${g.label.replace(/\W/g, "")}`}
                       onClick={(e) => setOpen(open === g.label && e.detail === 0 ? null : g.label)}
-                      className={`flex cursor-pointer items-center gap-1 whitespace-nowrap px-[0.3rem] py-3 text-[0.92rem] min-[1400px]:px-[0.45rem] min-[1400px]:text-[0.95rem] font-semibold 2xl:px-3 2xl:text-[1rem] hover:text-action ${current(g) ? "text-action" : ""}`}>
+                      className={`flex cursor-pointer items-center gap-1 whitespace-nowrap px-[0.3rem] py-3 text-[0.92rem] min-[1400px]:px-[0.45rem] min-[1400px]:text-[0.95rem] font-semibold 2xl:px-3 2xl:text-[1rem] hover:text-action ${current(g) ? "text-action underline decoration-2 underline-offset-8" : ""}`}>
                       {g.label}
                       <Chevron className={`h-3 w-3 transition-transform ${open === g.label ? "rotate-180" : ""}`} />
                     </button>
                     <div id={`menu-${g.label.replace(/\W/g, "")}`} className={`absolute left-0 top-full w-max min-w-60 pt-3 ${open === g.label ? "visible" : "invisible"}`}>
-                      <div className="border border-rule border-t-[5px] border-t-ink bg-white py-3 shadow-[0_14px_30px_-12px_rgb(25_29_32/0.25)]">
+                      <div className="rounded-card border border-rule bg-white py-3 shadow-[0_14px_30px_-12px_rgb(25_29_32/0.25)]">
                         <ul>
                           {g.items!.map((i) => (
                             <li key={i.href}>
-                              <Link href={i.href} aria-current={pathname === i.href ? "page" : undefined} onClick={() => setOpen(null)} className="block border-l-4 border-transparent px-5 py-2 text-[1rem] font-medium hover:border-pink hover:bg-blush aria-[current=page]:border-pink">{i.label}</Link>
+                              <Link href={i.href} aria-current={pathname === i.href ? "page" : undefined} onClick={(e) => { dropFocus(e); setOpen(null); }} className="mx-2 block rounded-lg px-4 py-2 text-[1rem] font-medium hover:bg-blush hover:text-action aria-[current=page]:bg-blush aria-[current=page]:text-action">{i.label}</Link>
                             </li>
                           ))}
                         </ul>
@@ -93,8 +96,8 @@ export function Header({ nav, phone, phoneHref, brand }: Props) {
         <div className="flex items-center gap-2 sm:gap-4 xl:gap-3">
           <a href={phoneHref} className="hidden items-center gap-2 whitespace-nowrap font-display text-[1.02rem] font-bold hover:text-action md:flex"><Phone className="h-4 w-4 text-action xl:hidden min-[1400px]:block" />{phone}</a>
           <Link href="/request-a-quote/" data-cta="header" className="btn hidden whitespace-nowrap !px-4 xl:!px-3.5 min-[1400px]:!px-4 !py-3 sm:inline-flex">Request a Quote</Link>
-          <a href={phoneHref} aria-label={`Call House Pals at ${phone}`} className="grid h-11 w-11 place-items-center rounded-[5px] border border-rule text-action md:hidden"><Phone className="h-5 w-5" /></a>
-          <button ref={toggle} type="button" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile(!mobile)} className="grid h-11 w-11 place-items-center rounded-[5px] border border-rule xl:hidden">
+          <a href={phoneHref} aria-label={`Call House Pals at ${phone}`} className="grid h-11 w-11 place-items-center rounded-full border border-rule text-action md:hidden"><Phone className="h-5 w-5" /></a>
+          <button ref={toggle} type="button" aria-expanded={mobile} aria-controls="mobile-menu" onClick={() => setMobile(!mobile)} className="grid h-11 w-11 place-items-center rounded-full border border-rule xl:hidden">
             <span className="sr-only">{mobile ? "Close menu" : "Open menu"}</span>
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d={mobile ? "M5 5l14 14M19 5 5 19" : "M3 7h18M3 12h18M3 17h18"} /></svg>
           </button>

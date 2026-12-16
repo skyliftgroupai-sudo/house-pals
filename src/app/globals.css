@@ -8,14 +8,16 @@
   --color-ink: #191d20;
   --color-ink-soft: #4a5156;
   --color-char: #24292d;
-  --color-blush: #fff1f6;
+  --color-blush: #ffebf2;
   --color-blush-deep: #fbd9e5;
   --color-leaf: #47751a;
+  --color-sage: #eef4e6;
   --color-mist: #f5f5f4;
+  --color-star: #f5a400;
   --color-rule: #dcdcda;
   --font-display: var(--font-bricolage), "Segoe UI", sans-serif;
   --font-sans: var(--font-figtree), "Segoe UI", sans-serif;
-  --radius-card: 6px;
+  --radius-card: 20px;
   --breakpoint-xs: 26rem;
 }
 
@@ -36,16 +38,24 @@
 
 @layer components {
   .wrap { width: min(100% - 2.5rem, 81rem); margin-inline: auto; }
-  .band { padding-block: clamp(3.75rem, 2.4rem + 5vw, 7rem); }
-  .band-sm { padding-block: clamp(2.75rem, 2rem + 3vw, 4.5rem); }
+  .band { padding-block: clamp(3rem, 2.2rem + 3.2vw, 5.25rem); }
+  .band-sm { padding-block: clamp(2.75rem, 2rem + 2.6vw, 4.25rem); }
+
+  /* Section tones. Each one also sets the card color that stands out on it. */
+  .tone-white { --card: var(--color-blush); --line: var(--color-rule); background: #fff; }
+  .tone-blush { --card: #fff; --line: #f2c4d5; background: var(--color-blush); }
+  .tone-sage { --card: #fff; --line: #cfdcbf; background: var(--color-sage); }
+  .card { background: var(--card, #fff); border-radius: var(--radius-card); padding: clamp(1.35rem, 1.1rem + 1vw, 2rem); }
+  .tone-blush .card, .tone-sage .card { box-shadow: 0 10px 30px -18px rgb(25 29 32 / 0.28); }
+  .num { @apply grid h-12 w-12 shrink-0 place-items-center rounded-full bg-action font-display text-[1.35rem] font-extrabold leading-none text-white; }
   .lead { font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem); line-height: 1.55; @apply text-ink-soft; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-[5px] bg-action px-6 py-3.5 font-semibold leading-tight text-white transition-colors; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-action px-6 py-3.5 font-semibold leading-tight text-white transition-colors; }
   .btn:hover { @apply bg-action-dark; }
-  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-[5px] border-[1.5px] border-ink px-6 py-3.5 font-semibold leading-tight text-ink transition-colors; }
+  .btn-line { @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-ink px-6 py-3.5 font-semibold leading-tight text-ink transition-colors; }
   .btn-line:hover { @apply bg-ink text-white; }
-  .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-[5px] bg-white px-6 py-3.5 font-semibold leading-tight text-ink transition-colors; }
+  .btn-light { @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold leading-tight text-ink transition-colors; }
   .btn-light:hover { @apply bg-blush-deep; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-[5px] border-[1.5px] border-white/70 px-6 py-3.5 font-semibold leading-tight text-white transition-colors; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-white/70 px-6 py-3.5 font-semibold leading-tight text-white transition-colors; }
   .btn-ghost:hover { @apply bg-white text-ink; }
   .link { @apply font-semibold text-action underline decoration-action/35 decoration-2 underline-offset-4 transition-colors; }
   .link:hover { @apply decoration-action; }
@@ -62,7 +72,7 @@
   /* Roof-pitch edge taken from the logo's gable */
   .roof-top { clip-path: polygon(0 clamp(28px, 6vw, 84px), 50% 0, 100% clamp(28px, 6vw, 84px), 100% 100%, 0 100%); }
 
-  .field { @apply block w-full rounded-[5px] border border-[#8b9196] bg-white px-3.5 py-3 text-[1rem] text-ink; }
+  .field { @apply block w-full rounded-xl border border-[#8b9196] bg-white px-3.5 py-3 text-[1rem] text-ink; }
   .field:focus { @apply border-action; outline: 2px solid var(--color-action); outline-offset: 0; }
   .field[aria-invalid="true"] { @apply border-action border-2; }
 

@@ -99,7 +99,7 @@ function Form({ services, phone, phoneHref, kind0, service0 }: Props & { kind0: 
         <legend className="font-semibold">What needs cleaning?</legend>
         <div className="mt-2 grid grid-cols-2 gap-2.5">
           {([["residential", "My home"], ["commercial", "A business or building"]] as const).map(([v, l]) => (
-            <label key={v} className="flex cursor-pointer items-center gap-2.5 rounded-[5px] border border-[#8b9196] px-3.5 py-3 font-medium leading-tight has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-action">
+            <label key={v} className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#8b9196] px-3.5 py-3 font-medium leading-tight has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-action">
               <input type="radio" name="kind" value={v} checked={kind === v} onChange={() => { setKind(v); setErrors({}); }} className="h-4 w-4 shrink-0 accent-[#f43f83] outline-none" />{l}
             </label>
           ))}
@@ -143,8 +143,8 @@ function Form({ services, phone, phoneHref, kind0, service0 }: Props & { kind0: 
       {TURNSTILE && <><div className="cf-turnstile mt-6 min-h-[65px]" data-sitekey={TURNSTILE} data-theme="light" /><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" /></>}
 
       <div role="alert">
-        {count > 0 && <p className="mt-6 border-l-[5px] border-action bg-blush px-4 py-3 font-medium">{count === 1 ? "One answer needs fixing." : `${count} answers need fixing.`}</p>}
-        {failed && <p className="mt-6 border-l-[5px] border-action bg-blush px-4 py-3"><strong>{failed}</strong> You can also call <a href={phoneHref} className="link whitespace-nowrap">{phone}</a>.</p>}
+        {count > 0 && <p className="mt-6 rounded-xl bg-blush px-4 py-3 font-medium">{count === 1 ? "One answer needs fixing." : `${count} answers need fixing.`}</p>}
+        {failed && <p className="mt-6 rounded-xl bg-blush px-4 py-3"><strong>{failed}</strong> You can also call <a href={phoneHref} className="link whitespace-nowrap">{phone}</a>.</p>}
       </div>
 
       <button type="submit" aria-disabled={busy} className="btn mt-6 w-full cursor-pointer !py-4 text-[1.08rem] aria-disabled:opacity-60">{busy ? "Sending…" : home ? "Send my quote request" : "Send commercial request"}</button>

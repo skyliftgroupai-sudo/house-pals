@@ -24,6 +24,8 @@ export const site = {
   hoursWeekend: "Closed Saturday and Sunday",
   description:
     "House Pals is a woman-owned cleaning company based in San Bruno, California. Since 1994 it has cleaned homes, apartment buildings, HOA common areas and offices in San Bruno, San Francisco, South San Francisco, Daly City and Millbrae.",
+  /** Share link to the Google Business Profile, supplied by the agency. */
+  googleReviews: "https://share.google/PbtyzzLdyHbhPqxys",
   social: {
     facebook: "https://www.facebook.com/housepals.sf/",
     yelp: "https://www.yelp.com/biz/house-pals-san-bruno-5",

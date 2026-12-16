@@ -27,7 +27,8 @@ Open http://localhost:3000. To try the form without a CRM, copy `.env.example` t
 | Phone, email, hours, social links | `src/lib/site.ts` |
 | Services | `src/content/services-residential.ts`, `services-commercial.ts` |
 | Cities | `src/content/areas.ts` |
-| Articles, FAQs, reviews, photos | `src/content/` |
+| Google reviews, rating and count | `src/content/google-reviews.ts` (update by hand when the profile changes) |
+| Articles, FAQs, other reviews, photos | `src/content/` |
 | Titles and descriptions of other pages | `src/lib/pages.ts` |
 | Colors and buttons | `src/app/globals.css` |
 | Redirects | `src/lib/redirects.mjs` |

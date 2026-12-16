@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BlockView } from "@/components/Blocks";
+import { BlockView, tonesFor } from "@/components/Blocks";
 import { HouseFrame } from "@/components/HouseFrame";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
@@ -50,7 +50,7 @@ function Hero({ s }: { s: Service }) {
     </section>
   );
   if (s.heroStyle === "house") return (
-    <section className="overflow-hidden border-b-[12px] border-ink">
+    <section className="tone-blush overflow-hidden border-b-[12px] border-ink">
       <div className="wrap pt-6"><Crumbs trail={trail} /></div>
       <div className="wrap grid items-end gap-8 pt-6 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div className="lg:pb-20"><h1>{s.h1}</h1><p className="lead mt-5 max-w-xl">{s.lead}</p><Actions s={s} /></div>
@@ -59,19 +59,19 @@ function Hero({ s }: { s: Service }) {
     </section>
   );
   if (s.heroStyle === "tall") return (
-    <section>
+    <section className="tone-blush">
       <div className="wrap pt-6"><Crumbs trail={trail} /></div>
-      <div className="wrap grid gap-10 pb-4 pt-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+      <div className="wrap grid gap-10 pb-12 lg:pb-16 pt-6 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
         <div className="order-2 lg:order-1"><Photo name={s.hero} priority sizes="(min-width:1024px) 860px, 92vw" className="aspect-[4/3] w-full rounded-card lg:aspect-[6/7]" /></div>
         <div className="order-1 self-center lg:order-2"><h1>{s.h1}</h1><p className="lead mt-5 max-w-xl">{s.lead}</p><Actions s={s} /></div>
       </div>
     </section>
   );
   return (
-    <section>
+    <section className="tone-blush pb-12 lg:pb-16">
       <div className="wrap pt-6"><Crumbs trail={trail} /></div>
       <div className="wrap grid items-end gap-x-16 gap-y-2 pb-10 pt-6 lg:grid-cols-[1.25fr_1fr] lg:pb-12"><h1>{s.h1}</h1><div><p className="lead mt-3">{s.lead}</p><Actions s={s} /></div></div>
-      <Photo name={s.hero} priority sizes="100vw" className="h-[15rem] w-full sm:h-[22rem] lg:h-[27rem]" />
+      <div className="wrap"><Photo name={s.hero} priority sizes="(min-width:1340px) 1296px, 95vw" className="h-[15rem] w-full rounded-card sm:h-[22rem] lg:h-[28rem]" /></div>
       {photos[s.hero].real && <p className="wrap pt-3 text-[0.95rem] text-ink-soft">House Pals photo.</p>}
     </section>
   );
@@ -81,21 +81,23 @@ export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
   const related = s.related.map((slug) => getService(slug)!);
+  const { tones, next } = tonesFor(s.blocks);
+  const faqTone = next(), lastTone = next();
   return (
     <>
       <Hero s={s} />
-      {s.blocks.map((b, i) => <BlockView key={i} b={b} />)}
-      <section className="band-sm border-t border-rule">
+      {s.blocks.map((b, i) => <BlockView key={i} b={b} tone={tones[i]} />)}
+      <section className={`band-sm ${faqTone}`}>
         <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16"><h2>{s.faqs.h2}</h2><FaqList items={s.faqs.items} /></div>
       </section>
-      <div className="bg-mist">
+      <div className={lastTone}>
         <section className="band-sm wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div><h2 className="!text-[1.9rem]">{s.areas.h2}</h2><p className="rich mt-4"><Rich text={s.areas.text} /></p></div>
           <div>
             <h2 className="!text-[1.9rem]">Related Services</h2>
-            <ul className="mt-4 border-b border-[#cfcfcc]">
+            <ul className="mt-5 space-y-3">
               {related.map((r) => (
-                <li key={r.slug} className="group relative border-t border-[#cfcfcc] py-4">
+                <li key={r.slug} className="card group relative !py-5">
                   <h3 className="!text-[1.15rem]"><Link href={servicePath(r.slug)} className="after:absolute after:inset-0 group-hover:text-action">{r.name}</Link></h3>
                   <p className="text-[1rem] leading-snug text-ink-soft">{r.lead}</p>
                 </li>
