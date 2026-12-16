@@ -22,9 +22,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHead trail={trail} h1={p.h1} lead="House Pals has cleaned homes and buildings around San Bruno since 1994. It’s woman-owned and still run by the person who started it." />
-      <section className="tone-blush -mt-px">
-        <div className="wrap"><Photo name="walkway" priority sizes="(min-width:1340px) 1296px, 95vw" className="h-[16rem] w-full rounded-card object-[50%_38%] sm:h-[24rem] lg:h-[29rem]" /></div>
-        <p className="wrap pb-10 pt-3 text-[0.95rem] text-ink-soft">The planted entry of an apartment building we clean. House Pals photo.</p>
+      <section className="tone-blush -mt-px pb-12 lg:pb-16">
+        <div className="wrap"><Photo name="teamKitchen" priority sizes="(min-width:1340px) 1296px, 95vw" className="h-[16rem] w-full rounded-card object-[50%_32%] sm:h-[24rem] lg:h-[29rem]" /></div>
       </section>
       <section className="tone-white band">
         <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
@@ -67,7 +66,7 @@ export default function AboutPage() {
         </div>
       </section>
       <div className="bg-blush"><CtaBand h2="Talk to Us About Your Place" text="Homes, apartments, offices and whole buildings. The consultation is free." kind="both" /></div>
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "AboutPage", trail, image: "walkway", extra: listOf.business })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "AboutPage", trail, image: "teamKitchen", extra: listOf.business })} />
     </>
   );
 }
