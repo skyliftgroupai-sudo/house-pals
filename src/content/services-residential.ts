@@ -89,7 +89,7 @@ export const residential: Service[] = [
     heroStyle: "wide",
     seo: {
       title: "Deep Cleaning Services in San Bruno, CA | House Pals",
-      description: "What a deep cleaning includes room by room, how it differs from a standard clean, when you need one and what affects the price. Free quotes from House Pals.",
+      description: "Deep cleaning in San Bruno and nearby cities: what it includes room by room, how it differs from a standard clean and what affects the price. Free quotes.",
       primary: "deep cleaning San Bruno",
       secondary: ["deep cleaning services", "spring cleaning San Bruno", "one-time deep clean"],
       entities: ["spring cleaning", "baseboards", "soap scum", "kitchen degreasing", "appliance interior"],
@@ -188,7 +188,7 @@ export const residential: Service[] = [
     hero: "living",
     heroStyle: "tall",
     seo: {
-      title: "Recurring House Cleaning: Weekly to Monthly | House Pals",
+      title: "Recurring House Cleaning, SF & San Bruno | House Pals",
       description: "Regular house cleaning on a weekly, biweekly or monthly schedule in San Bruno and nearby cities. Compare schedules and get a free quote from House Pals.",
       primary: "recurring house cleaning",
       secondary: ["weekly house cleaning San Bruno", "biweekly house cleaning", "monthly house cleaning service"],
@@ -338,7 +338,7 @@ export const residential: Service[] = [
     heroStyle: "wide",
     seo: {
       title: "Move-In & Move-Out Cleaning, Bay Area | House Pals",
-      description: "Move-out cleaning for renters and sellers, move-in cleaning for new homes. See the checklist, the best time to book and get a free quote from House Pals.",
+      description: "Move-out cleaning for Bay Area renters and sellers, and move-in cleaning for new homes. See the checklist, the best time to book and how to get a free quote.",
       primary: "move-out cleaning Bay Area",
       secondary: ["move out cleaning San Francisco", "move-in cleaning San Bruno", "end of lease cleaning"],
       entities: ["security deposit", "landlord", "final walkthrough", "lease", "tenant"],
@@ -413,7 +413,7 @@ export const residential: Service[] = [
     heroStyle: "tall",
     seo: {
       title: "Eco-Friendly House Cleaning, Bay Area | House Pals",
-      description: "How House Pals approaches green cleaning: which products we choose, when stronger ones are needed and what to tell us about allergies, children and pets.",
+      description: "Green house cleaning in San Bruno and the Bay Area: which products House Pals chooses, when stronger ones are needed, and how we handle allergies and pets.",
       primary: "eco-friendly house cleaning",
       secondary: ["green cleaning San Bruno", "green cleaning services Bay Area", "pet-safe house cleaning"],
       entities: ["green cleaning", "EPA Safer Choice", "volatile organic compounds", "microfiber", "indoor air quality"],

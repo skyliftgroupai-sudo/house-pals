@@ -6,7 +6,7 @@ import { CtaBand, PeninsulaLine } from "@/components/Sections";
 import { areaPath, areas } from "@/content/areas";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
-import { pageSchema } from "@/lib/schema";
+import { listOf, pageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 const p = corePages.areas;
@@ -47,7 +47,7 @@ export default function AreasPage() {
         </div>
       </section>
       <div className="bg-blush"><CtaBand h2="Get a Quote for Your Address" text="All we need is a ZIP code and a few details about the place." kind="both" /></div>
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "CollectionPage", trail })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "CollectionPage", trail, extra: listOf.areas() })} />
     </>
   );
 }

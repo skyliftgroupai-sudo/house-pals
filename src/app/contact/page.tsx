@@ -4,7 +4,7 @@ import { PageHead } from "@/components/PageHead";
 import { areaPath, areas } from "@/content/areas";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
-import { pageSchema } from "@/lib/schema";
+import { listOf, pageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 const p = corePages.contact;
@@ -44,7 +44,7 @@ export default function ContactPage() {
           <p className="text-[1.12rem]">To change a visit, add a task or tell us something wasn’t right, please call. It’s the fastest way to get it to the right person. You’ll find answers to common questions on the <Link href="/faq/" className="link">FAQ page</Link>.</p>
         </div>
       </section>
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "ContactPage", trail })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "ContactPage", trail, extra: listOf.business })} />
     </>
   );
 }

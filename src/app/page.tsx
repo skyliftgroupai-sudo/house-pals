@@ -9,7 +9,7 @@ import { homeFaqs } from "@/content/faqs";
 import type { PhotoKey } from "@/content/photos";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
-import { pageSchema } from "@/lib/schema";
+import { listOf, pageSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 const p = corePages.home;
@@ -280,7 +280,7 @@ export default function Home() {
       </section>
 
       <CtaBand over="bg-blush" h2="Ready for a Cleaner Home or Property?" text="Tell us what you need. The quote is free and there’s no obligation." kind="both" />
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, image: "teamLiving", faqs: homeFaqs })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, image: "teamLiving", faqs: homeFaqs, extra: listOf.business })} />
     </>
   );
 }

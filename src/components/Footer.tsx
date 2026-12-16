@@ -5,10 +5,12 @@ import { site } from "@/lib/site";
 import { Brand } from "./Brand";
 
 function Col({ title, links }: { title: string; links: [string, string][] }) {
+  const id = `footer-${title.toLowerCase().replace(/ /g, "-")}`;
   return (
     <div>
-      <h2 className="!text-[1.05rem] !tracking-normal">{title}</h2>
-      <ul className="mt-3 space-y-0.5 text-[0.98rem]">
+      {/* A label, not a heading: as h2s these four repeated in the outline of every page. Same type settings as a footer h2. */}
+      <p id={id} className="font-display text-[1.05rem] font-bold leading-[1.12] tracking-normal text-white [text-wrap:balance]">{title}</p>
+      <ul aria-labelledby={id} className="mt-3 space-y-0.5 text-[0.98rem]">
         {links.map(([label, href]) => <li key={href}><Link href={href} className="inline-block py-1 text-white/80 underline-offset-4 hover:text-white hover:underline hover:decoration-pink">{label}</Link></li>)}
       </ul>
     </div>

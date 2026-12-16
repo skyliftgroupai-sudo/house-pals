@@ -77,7 +77,7 @@ export const commercial: Service[] = [
     heroStyle: "house",
     seo: {
       title: "Office Cleaning in San Bruno & San Francisco | House Pals",
-      description: "Office cleaning by area and by frequency: workspaces, kitchens, restrooms and reception. Build a schedule that fits your office and request a quote.",
+      description: "Office cleaning in San Bruno, San Francisco and nearby: workspaces, kitchens, restrooms and reception, on a schedule that fits your office. Get a free quote.",
       primary: "office cleaning San Bruno",
       secondary: ["office cleaning San Francisco", "office cleaning services", "small office cleaning"],
       entities: ["workspace", "break room", "restroom", "reception", "hybrid schedule"],
@@ -220,7 +220,7 @@ export const commercial: Service[] = [
     heroStyle: "wide",
     seo: {
       title: "HOA & Common Area Cleaning, San Bruno & SF | House Pals",
-      description: "Common area cleaning for HOAs and condo associations: lobbies, halls, elevators, laundry rooms and garages. Free consultation and a plan for your board.",
+      description: "Common area cleaning for HOAs and condos in San Bruno and San Francisco: lobbies, halls, elevators, laundry rooms and garages. Free consultation.",
       primary: "HOA cleaning services",
       secondary: ["common area cleaning services", "condo building cleaning", "common area cleaning San Bruno"],
       entities: ["homeowners association", "condominium", "lobby", "stairwell", "elevator", "board of directors"],
@@ -368,7 +368,7 @@ export const commercial: Service[] = [
     hero: "bathtub",
     heroStyle: "house",
     seo: {
-      title: "Apartment Turnover & Vacancy Cleaning | House Pals",
+      title: "Apartment Turnover Cleaning, Bay Area | House Pals",
       description: "Vacant unit cleaning for landlords and property managers in San Bruno, San Francisco and nearby. See the turnover checklist and the order that saves time.",
       primary: "apartment turnover cleaning",
       secondary: ["vacancy cleaning San Bruno", "rental turnover cleaning services", "vacant unit cleaning"],
@@ -446,7 +446,7 @@ export const commercial: Service[] = [
     heroStyle: "wide",
     seo: {
       title: "Post-Construction Cleaning, Bay Area | House Pals",
-      description: "Dust and debris cleanup after remodels, tenant improvements and new builds. Learn what’s included, when to book it and how quotes work.",
+      description: "Dust and debris cleanup after Bay Area remodels, tenant improvements and new builds. Learn what’s included, when to book it and how House Pals quotes the job.",
       primary: "post construction cleaning Bay Area",
       secondary: ["after renovation cleaning", "construction dust cleaning", "post construction cleaning San Francisco"],
       entities: ["drywall dust", "remodel", "contractor", "final clean", "punch list"],

@@ -10,6 +10,7 @@ export const redirects = [
   ["/exploring-the-beauty-of-commodore-park-san-bruno-ca/", "/service-areas/san-bruno-ca/", "Closest local page"],
   ["/exploring-the-beauty-and-versatility-of-san-bruno-city-park-san-bruno-california/", "/service-areas/san-bruno-ca/", "Closest local page"],
   ["/7th-walnut-park-a-tranquil-oasis-in-san-bruno-ca/", "/service-areas/san-bruno-ca/", "Closest local page"],
+  ["/product/basic-studio-1-bed/", "/services/apartment-cleaning/", "Old bookable product for studio and one-bedroom cleaning"],
   // URLs proposed in the brief that were merged to avoid two pages competing for one search
   ["/services/maid-services/", "/services/house-cleaning/", "Merged: same search intent"],
   ["/services/move-in-cleaning/", "/services/move-in-move-out-cleaning/", "Merged: same search intent"],

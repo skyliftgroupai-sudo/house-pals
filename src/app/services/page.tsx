@@ -8,7 +8,7 @@ import { commercial, residential, servicePath } from "@/content/services";
 import type { Service } from "@/content/types";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
-import { pageSchema } from "@/lib/schema";
+import { listOf, pageSchema } from "@/lib/schema";
 
 const p = corePages.services;
 export const metadata = pageMeta(p);
@@ -63,7 +63,7 @@ export default function ServicesPage() {
         </div>
       </section>
       <div className="bg-ink"><CtaBand h2="Tell Us About the Job" text="We’ll recommend a service and give you a price. No obligation." kind="both" /></div>
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "CollectionPage", trail })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "CollectionPage", trail, image: "teamKitchen", extra: listOf.services() })} />
     </>
   );
 }

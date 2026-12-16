@@ -1,5 +1,6 @@
 import { plain } from "@/components/Rich";
 import { areaPath, areas } from "@/content/areas";
+import { companyPages, founderBio } from "@/content/company";
 import { faqGroups } from "@/content/faqs";
 import { posts } from "@/content/posts";
 import { commercial, residential, servicePath } from "@/content/services";
@@ -16,16 +17,22 @@ const facts = `- Business: ${site.name}, founded ${site.founded}, woman-owned
 - Email: ${site.email}
 - Office hours: ${site.hours}. ${site.hoursWeekend}.
 - Prices: quoted per job after a free, no-obligation consultation. No price list is published.
+- Official profiles: ${Object.values(site.social).join(", ")}
 - Community: partner of Cleaning for a Reason, a nonprofit that arranges free home cleaning for people with cancer`;
 
 const line = (label: string, path: string, text: string) => `- [${label}](${abs(path)}): ${text}`;
-const svc = (s: Service) => line(s.name, servicePath(s.slug), s.lead);
+const svc = (s: Service) => line(s.name, servicePath(s.slug), s.seo.description);
 
 export const llmsTxt = () => `# ${site.name}
 
 > ${site.description}
 
 ${facts}
+
+${founderBio}
+
+## Start here
+${[corePages.home, corePages.services, corePages.areas, corePages.blog].map((p) => line(p.h1, p.path, p.description)).join("\n")}
 
 ## Home cleaning services
 ${residential.map(svc).join("\n")}
@@ -34,10 +41,10 @@ ${residential.map(svc).join("\n")}
 ${commercial.map(svc).join("\n")}
 
 ## Service areas
-${areas.map((a) => line(`Cleaning services in ${a.city}, CA`, areaPath(a.slug), a.lead)).join("\n")}
+${areas.map((a) => line(`Cleaning services in ${a.city}, CA`, areaPath(a.slug), a.seo.description)).join("\n")}
 
 ## About and contact
-${[corePages.about, corePages.founder, corePages.reviews, corePages.gallery, corePages.faq, corePages.cfr, corePages.contact, corePages.quote].map((p) => line(p.h1, p.path, p.description)).join("\n")}
+${[corePages.about, corePages.founder, corePages.contact, corePages.quote, corePages.faq, corePages.reviews, corePages.gallery, corePages.cfr].map((p) => line(p.h1, p.path, p.description)).join("\n")}
 
 ## Guides
 ${posts.map((p) => line(p.h1, `/blog/${p.slug}/`, p.excerpt)).join("\n")}
@@ -77,8 +84,9 @@ const join = (...parts: string[]) => parts.filter(Boolean).join("\n\n");
 
 export const llmsFull = () => plain(join(
   `# ${site.name}: full text of key pages`, `> ${site.description}`, facts,
+  ...companyPages.map(({ path, parts }) => join(`## ${Object.values(corePages).find((p) => p.path === path)!.h1}`, `URL: ${abs(path)}`, ...parts.map((x) => join(`### ${x.h}`, ...x.text)))),
   ...[...residential, ...commercial].map((s) => join(`## ${s.h1}`, `URL: ${abs(servicePath(s.slug))}`, s.lead, ...s.blocks.map(block), `### ${s.faqs.h2}`, faqs(s.faqs.items))),
-  ...areas.map((a) => join(`## ${a.h1}`, `URL: ${abs(areaPath(a.slug))}`, a.lead, ...a.company.body, `### ${a.servicesH2}`, points(a.services), `### ${a.neighborhoods.h2}`, a.neighborhoods.list.join(", "), a.neighborhoods.note, `### ${a.cost.h2}`, ...a.cost.body, faqs(a.faqs))),
+  ...areas.map((a) => join(`## ${a.h1}`, `URL: ${abs(areaPath(a.slug))}`, a.lead, ...a.company.body, `### ${a.servicesH2}`, points(a.services), `### ${a.neighborhoods.h2}`, a.neighborhoods.list.join(", "), a.neighborhoods.note, `### ${a.local.h2}`, points(a.local.items), `### ${a.why.h2}`, ...a.why.body, `### ${a.cost.h2}`, ...a.cost.body, "### Frequently Asked Questions", faqs(a.faqs))),
   ...posts.map((p) => join(`## ${p.h1}`, `URL: ${abs(`/blog/${p.slug}/`)}`, p.answer, ...p.body.map(node))),
   `## ${corePages.faq.h1}`, `URL: ${abs(corePages.faq.path)}`, ...faqGroups.map((g) => join(`### ${g.h2}`, faqs(g.items))),
 )) + "\n";

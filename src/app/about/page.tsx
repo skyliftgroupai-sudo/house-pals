@@ -5,7 +5,7 @@ import { Photo } from "@/components/Photo";
 import { CtaBand, PullQuote } from "@/components/Sections";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
-import { pageSchema } from "@/lib/schema";
+import { listOf, pageSchema } from "@/lib/schema";
 
 const p = corePages.about;
 export const metadata = pageMeta(p);
@@ -67,7 +67,7 @@ export default function AboutPage() {
         </div>
       </section>
       <div className="bg-blush"><CtaBand h2="Talk to Us About Your Place" text="Homes, apartments, offices and whole buildings. The consultation is free." kind="both" /></div>
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "AboutPage", trail, image: "walkway" })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "AboutPage", trail, image: "walkway", extra: listOf.business })} />
     </>
   );
 }

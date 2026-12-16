@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/Sections";
 import { posts } from "@/content/posts";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
-import { pageSchema } from "@/lib/schema";
+import { listOf, pageSchema } from "@/lib/schema";
 
 const p = corePages.blog;
 export const metadata = pageMeta(p);
@@ -34,7 +34,7 @@ export default function BlogPage() {
         </div>
       </section>
       <CtaBand over="bg-white" h2="Rather Have Us Do It?" text="Tell us about the place and we’ll give you a free quote." kind="both" />
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "CollectionPage", trail })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "CollectionPage", trail, extra: listOf.posts(posts) })} />
     </>
   );
 }

@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { after, before, test } from "node:test";
 import { load } from "cheerio";
+import { companyPages, founderBio } from "../src/content/company.ts";
 import { gone, redirects } from "../src/lib/redirects.mjs";
 
 const PORT = 3210, base = `http://localhost:${PORT}`, prod = "https://house-pals.com";
@@ -71,6 +72,27 @@ test("JSON-LD parses, ids resolve, and nothing unverified is claimed", () => {
   }
 });
 
+test("each page type carries its structured data and one consistent business", () => {
+  const seen = new Set();
+  for (const [p, { $ }] of pages) {
+    const nodes = $("script[type='application/ld+json']").map((_, e) => JSON.parse($(e).text())).get().flatMap((g) => g["@graph"]);
+    const type = (t) => nodes.filter((n) => [].concat(n["@type"]).includes(t)), url = prod + p;
+    const [biz] = type("LocalBusiness"); assert.equal(type("LocalBusiness").length, 1, p); seen.add(JSON.stringify(biz));
+    assert.ok(nodes.some((n) => n["@id"] === `${url}#webpage` && n.url === url), p);
+    if (p !== "/") assert.equal(type("BreadcrumbList")[0].itemListElement.at(-1).item, url, p);
+    if (/^\/(services|service-areas)\/./.test(p)) { const [s] = type("Service"); assert.equal(s.url, url); assert.equal(s.provider["@id"], `${prod}/#business`); assert.ok(s.areaServed && s.offers && s.description, p); }
+    if (/^\/blog\/./.test(p)) { const [a] = type("BlogPosting"); assert.equal(a.headline, $("h1").text(), p); assert.ok(a.datePublished && a.dateModified && a.author, p); }
+    assert.doesNotMatch($.html(), /vercel\.app/, p);
+  }
+  assert.equal(seen.size, 1, "business details differ between pages");
+});
+
+test("company text in llms-full.txt matches the pages word for word", async () => {
+  const full = await (await get("/llms-full.txt")).text(), text = (p) => pages.get(p).$("main").text();
+  assert.ok(text("/").includes(founderBio));
+  for (const { path, parts } of companyPages) for (const x of parts) for (const t of [x.h, ...x.text]) { assert.ok(text(path).includes(t), `${path}: ${t}`); assert.ok(full.includes(t), t); }
+});
+
 test("previews are noindex in both the header and the page", async () => {
   assert.match((await get("/")).headers.get("x-robots-tag"), /noindex/);
   for (const [p, { $ }] of pages) assert.match($("meta[name=robots]").attr("content"), /noindex/, p);
@@ -84,7 +106,7 @@ test("old URLs redirect once with a 301, removed ones return 410, unknown ones 4
 
 test("robots.txt, llms files and share image", async () => {
   const r = await (await get("/robots.txt")).text();
-  assert.match(r, /Sitemap: https:\/\/house-pals\.com\/sitemap\.xml/); assert.match(r, /OAI-SearchBot/);
+  assert.match(r, /Sitemap: https:\/\/house-pals\.com\/sitemap\.xml/); assert.match(r, /OAI-SearchBot/); assert.doesNotMatch(r, /Disallow: \/thank-you/);
   assert.match(r, /User-Agent: GPTBot[\s\S]*Disallow: \/\s/);
   for (const f of ["/llms.txt", "/llms-full.txt"]) { const t = await (await get(f)).text(); assert.match(t, /^# House Pals/); assert.doesNotMatch(t, /undefined|\[object/); for (const [, u] of t.matchAll(/\((https:\/\/house-pals\.com[^)]+)\)/g)) assert.equal((await get(u.replace(prod, ""))).status, 200, u); }
   assert.equal((await get("/og.jpg")).status, 200);

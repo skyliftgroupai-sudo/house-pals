@@ -6,7 +6,7 @@ import { CtaBand, FridgeCompare } from "@/components/Sections";
 import type { PhotoKey } from "@/content/photos";
 import { pageMeta } from "@/lib/metadata";
 import { corePages } from "@/lib/pages";
-import { pageSchema } from "@/lib/schema";
+import { listOf, pageSchema } from "@/lib/schema";
 
 const p = corePages.gallery;
 export const metadata = pageMeta(p);
@@ -47,7 +47,7 @@ export default function GalleryPage() {
         </div>
       </section>
       <CtaBand over="bg-sage" h2="Got Something That Needs This?" text="Send us the details. The quote is free." kind="both" />
-      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, trail, image: "fridgeAfter" })} />
+      <JsonLd data={pageSchema({ path: p.path, name: p.h1, description: p.description, type: "ImageGallery", trail, image: "fridgeAfter", extra: listOf.photos(["fridgeBefore", "fridgeAfter", ...cards.map((c) => c.name)]) })} />
     </>
   );
 }
