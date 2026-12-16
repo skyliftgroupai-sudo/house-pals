@@ -41,7 +41,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} House Pals. Business license {site.license}.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
             <li><a className="inline-block py-1 hover:text-white hover:underline" href={site.social.facebook} rel="noopener">Facebook</a></li>
-            <li><a className="inline-block py-1 hover:text-white hover:underline" href={site.googleReviews} rel="noopener">Google reviews</a></li>
+            <li><a className="inline-block py-1 hover:text-white hover:underline" href={site.googleProfile} target="_blank" rel="noopener">House Pals on Google</a></li>
             <li><a className="inline-block py-1 hover:text-white hover:underline" href={site.social.yelp} rel="noopener">Yelp</a></li>
             <li><Link className="inline-block py-1 hover:text-white hover:underline" href="/privacy-policy/">Privacy policy</Link></li>
             <li><Link className="inline-block py-1 hover:text-white hover:underline" href="/terms-and-conditions/">Terms and conditions</Link></li>

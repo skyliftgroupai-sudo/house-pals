@@ -71,7 +71,7 @@ export default function ReviewsPage() {
           <h2>Have We Cleaned for You?</h2>
           <p className="lead mt-4">A few honest lines help your neighbors decide. Good or bad, we want to hear it.</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a className="btn" href={site.googleReviews} rel="noopener">Review us on Google</a>
+            <a className="btn" href={site.googleProfile} target="_blank" rel="noopener">Review House Pals on Google</a>
             <a className="btn-line" href={site.social.yelp} rel="noopener">Find us on Yelp</a>
           </div>
         </div>
