@@ -1,0 +1,9 @@
+docs
+tests
+node_modules
+.next
+.env*
+!.env.example
+AGENTS.md
+CLAUDE.md
+*.tsbuildinfo

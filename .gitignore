@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.env
+.env.local
+.env.*.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Internal agency reports. Kept out because the GitHub repo is public.
+/docs/
+# Written by next dev
+/AGENTS.md
+/CLAUDE.md
